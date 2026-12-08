@@ -1,0 +1,6 @@
+{
+  "title": "Navigation",
+  "subtitle": "Offline map, address search and car routing",
+  "description": "Offline navigation: map, address search and car routing on OpenStreetMap data.",
+  "devOnly": true
+}
