@@ -1,7 +1,7 @@
 # Dev overrides for catalog.list (used only on develop: dry-run + publish-dev).
 # Same format: repo@tag sha256. A line here replaces the catalog.list line of the same repo, or adds one.
 # The dev store build goes here, e.g.  eXXon48/cmu-re-store@dev/v0.7.0.1 <sha256 of its .rvp>
-eXXon48/cmu-re-store@dev/v0.13.10.0 1572ba5210909affd560ef07fd85d3fc35392d3738762503e4547d88250b3349
+eXXon48/cmu-re-store@dev/v0.13.11.0 b4f384d614e910fb1c4b3834f0419aa5514db4c439594a11b5df6e51f81bcf6a
 eXXon48/cmu-re-dev-bridge@dev/v1.0.1 f140e4b6195dbdeec8265a1640c92ffb9117f14a5f811867aec682a72ad320ca
 eXXon48/cmu-re-gui-speedup@dev/v0.2.0 05d678107c3a8a632735d0191afc74c7b6a9ecc65a2075ec37b94021a4675a5f
 eXXon48/cmu-re-dev-ssh@dev/v1.3.0 911c1f89f524c7d79a04240ab27fa9d6a8a0706cad306d4c1566aba41b9f69b7
