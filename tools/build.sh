@@ -75,6 +75,20 @@ while read -r spec sha rest || [ -n "$spec" ]; do
     tar -xzOf "$tmp/c.core" manifest.json >"$tmp/manifest.json"
     name=$(jq -er '.name | strings' "$tmp/manifest.json")
     ver=$(jq -er '.version | strings' "$tmp/manifest.json")
+    # bind the manifest to its release: the name comes from the repo, the version from the tag
+    printf '%s\n' "$name" | grep -Eqx '[a-z0-9][a-z0-9._-]{0,63}' || { echo "$spec: bad package name $name" >&2; exit 1; }
+    printf '%s\n' "$ver" | grep -Eqx '[0-9A-Za-z][0-9A-Za-z.+~-]{0,63}' || { echo "$spec: bad version $ver" >&2; exit 1; }
+    # the cmu-re- prefix (and the short name of a cmu-re-* repo) belongs to the first-party owner only
+    base=${gh_repo#*/}
+    if [ "${gh_repo%%/*}" = eXXon48 ]; then
+        [ "$name" = "$base" ] || [ "cmu-re-$name" = "$base" ] \
+            || { echo "$spec: package $name does not match repo $base (want $base or ${base#cmu-re-})" >&2; exit 1; }
+    else
+        case $name in cmu-re-*) echo "$spec: the cmu-re- prefix is reserved" >&2; exit 1 ;; esac
+        [ "$name" = "$base" ] || { echo "$spec: package $name does not match repo $base" >&2; exit 1; }
+    fi
+    tv=${tag#dev/}; tv=${tv#v}
+    [ "$ver" = "$tv" ] || { echo "$spec: manifest version $ver does not match tag $tag" >&2; exit 1; }
     case "$seen" in *" $name "*) echo "duplicate package $name" >&2; exit 1 ;; esac
     seen="$seen$name "
     rvp=pkgs/$name-$ver.rvp
