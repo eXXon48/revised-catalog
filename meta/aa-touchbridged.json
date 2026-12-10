@@ -1,7 +1,7 @@
 {
   "title": "Android Auto Touch",
-  "subtitle": "Use the touchscreen in Android Auto.",
-  "description": "Out of the box, Android Auto on this Mazda can only be driven with the control knob: tapping the screen does nothing. This app passes your taps and swipes on the screen to Android Auto, so maps, music and messages work by touch, like on a phone.",
+  "subtitle": "Tap and swipe instead of turning the knob.",
+  "description": "Stock Android Auto on this Mazda ignores the touchscreen. With this installed, maps, music and messages respond to your fingers, just like on a phone.",
   "permissions": [
     "input"
   ]

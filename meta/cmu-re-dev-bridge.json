@@ -1,6 +1,6 @@
 {
   "title": "Developer bridge",
   "devOnly": true,
-  "subtitle": "For app developers only.",
-  "description": "A tool for people who build apps for the Store: it lets a developer's computer talk to the car's screen while testing. Normal drivers do not need it."
+  "subtitle": "Connects a development computer to the car's screen.",
+  "description": "Lets the SDK tools drive and inspect the head unit while an app is being tested. Not needed for everyday driving."
 }

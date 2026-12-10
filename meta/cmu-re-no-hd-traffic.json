@@ -1,5 +1,5 @@
 {
   "title": "Remove HD Radio traffic",
-  "subtitle": "Drops a US-only traffic map screen.",
-  "description": "The system loads a screen for HD Radio traffic maps, a service that exists only in the US. This app stops loading it."
+  "subtitle": "A US-only map screen, no longer loaded.",
+  "description": "HD Radio traffic maps exist only in the United States. Everywhere else the screen is dead weight at every start."
 }

@@ -1,5 +1,5 @@
 {
   "title": "Remove start-up pause",
-  "subtitle": "Removes a needless 1-second wait at start-up.",
-  "description": "During start-up the system simply waits one second before launching its programs. This app removes that wait."
+  "subtitle": "One second back on every start.",
+  "description": "The system manager idles for a full second before launching its services. That pause is gone."
 }

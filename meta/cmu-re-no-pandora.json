@@ -1,5 +1,5 @@
 {
   "title": "Remove Pandora",
-  "subtitle": "Turns off the built-in Pandora app.",
-  "description": "Pandora is a music service that works only in a few countries. If you do not use it in the car, this app turns it off so it does not start every time."
+  "subtitle": "For drivers who do not use Pandora in the car.",
+  "description": "Pandora is available in only a few countries, and the built-in app launches at every start regardless. Switching it off saves memory and start-up time."
 }

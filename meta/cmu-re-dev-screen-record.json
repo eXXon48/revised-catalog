@@ -1,6 +1,6 @@
 {
   "title": "Screen recorder",
-  "subtitle": "For app developers only.",
-  "description": "Records the car screen at 24 frames per second as H.264 video, over SSH or to a file. The video hardware does the work, so the system does not slow down. Normal drivers do not need it.",
+  "subtitle": "Captures the car's display as H.264 video.",
+  "description": "24 frames per second, streamed over SSH or saved to a file. Encoding runs on the video hardware, so the interface stays smooth while recording. For developers.",
   "devOnly": true
 }
