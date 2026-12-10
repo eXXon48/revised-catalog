@@ -9,6 +9,7 @@
 #   NO_UPLOAD=1  skip the upload (register only: local api test)
 #   Needs jq, curl, aws (unless NO_UPLOAD).
 # An already registered name@version (409) is skipped: re-running after a partial publish is safe.
+# A published name@version is immutable: a package object already in the bucket is never overwritten.
 set -eu
 [ $# -eq 1 ] || { echo "usage: $0 <out_dir>" >&2; exit 2; }
 out=$1
@@ -18,6 +19,10 @@ dl=${DL_BASE%/}
 up() { # up <file> <key>
     [ "${NO_UPLOAD-}" = 1 ] && return 0
     aws s3 cp --only-show-errors --endpoint-url "$R2_ENDPOINT" "$1" "s3://$R2_BUCKET/$2"
+}
+exists() { # exists <key>: the object is already in the bucket
+    [ "${NO_UPLOAD-}" = 1 ] && return 1
+    aws s3api head-object --endpoint-url "$R2_ENDPOINT" --bucket "$R2_BUCKET" --key "$1" >/dev/null 2>&1
 }
 
 # keys first: a daemon that sees a new release must already find the keys that signed it
@@ -30,7 +35,11 @@ jq -c '.packages[]' "$out/catalog.json" | while read -r e; do
     name=$(printf '%s' "$e" | jq -r .name)
     ver=$(printf '%s' "$e" | jq -r .version)
     key=pkgs/$name/$ver.rvp
-    up "$out/$(printf '%s' "$e" | jq -r .url)" "$key"
+    if exists "$key"; then
+        echo "kept $key (already published)"
+    else
+        up "$out/$(printf '%s' "$e" | jq -r .url)" "$key"
+    fi
     # ponytail: icon / screenshots not sent (no meta uses them yet); upload + prefix DL_BASE when one does
     body=$(printf '%s' "$e" | jq -c --arg u "$dl/$key" '{name, version, url: $u, size, core_blake2b, depends, conflicts,
         targetCMU, devOnly: (.devOnly // false), title, subtitle, category, author,
