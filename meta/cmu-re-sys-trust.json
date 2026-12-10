@@ -1,1 +1,5 @@
-{ "title": "Root certificates" }
+{
+  "title": "Security certificates",
+  "subtitle": "An up-to-date trust list for secure connections.",
+  "description": "The built-in certificate list dates from 2012 and sits where nothing finds it. A current list takes its place, so servers can be verified as genuine. Requires Correct clock. No restart needed."
+}

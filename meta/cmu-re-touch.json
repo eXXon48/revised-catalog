@@ -1,1 +1,5 @@
-{ "title": "ReTouch" }
+{
+  "title": "ReTouch",
+  "subtitle": "Touch stays active while driving. Use at your own risk.",
+  "description": "Stock behaviour locks the touchscreen once the car moves. Removing that lock disables a safety feature meant to limit distraction: you alone are responsible for driving safely, and no claims are accepted. Uninstall in the Store to restore the stock behaviour."
+}

@@ -1,1 +1,5 @@
-{ "title": "System time" }
+{
+  "title": "Correct clock",
+  "subtitle": "The right date and time from the first second.",
+  "description": "At every start the system resets to 1970, even though the unit has a working hardware clock. The time is now read at start-up, which secure connections and file dates depend on. Also fixes a stock bug that discarded time and time-zone changes made in Settings."
+}

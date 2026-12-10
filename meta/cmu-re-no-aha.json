@@ -1,0 +1,5 @@
+{
+  "title": "Remove Aha",
+  "subtitle": "Frees the memory a defunct radio service takes.",
+  "description": "Aha internet radio no longer exists, but the car still launches it at every start. Switching it off frees memory and trims start-up time."
+}

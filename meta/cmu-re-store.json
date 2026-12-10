@@ -1,1 +1,5 @@
-{ "title": "Revised Store" }
+{
+  "title": "Revised Store",
+  "subtitle": "Browse, install and update apps from the car's screen.",
+  "description": "Everything in this catalog installs through it. Every change can be undone, and the car can be returned to stock at any time."
+}

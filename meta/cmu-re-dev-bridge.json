@@ -1,1 +1,6 @@
-{ "title": "Developer bridge", "devOnly": true }
+{
+  "title": "Developer bridge",
+  "devOnly": true,
+  "subtitle": "Connects a development computer to the car's screen.",
+  "description": "Lets the SDK tools drive and inspect the head unit while an app is being tested. Not needed for everyday driving."
+}

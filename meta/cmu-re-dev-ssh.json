@@ -1,0 +1,6 @@
+{
+  "title": "Developer SSH",
+  "devOnly": true,
+  "subtitle": "Shell access to the head unit over the network.",
+  "description": "For testing and debugging apps. Remove it before the car goes back to daily use."
+}

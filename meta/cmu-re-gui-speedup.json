@@ -1,0 +1,5 @@
+{
+  "title": "Snappier screens",
+  "subtitle": "Shorter transition animations, quieter logging.",
+  "description": "Menus switch faster. The animation length is adjustable, and the interface writes fewer internal log messages along the way."
+}

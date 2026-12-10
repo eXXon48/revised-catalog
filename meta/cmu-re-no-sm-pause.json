@@ -1,0 +1,5 @@
+{
+  "title": "Remove start-up pause",
+  "subtitle": "One second back on every start.",
+  "description": "The system manager idles for a full second before launching its services. That pause is gone."
+}

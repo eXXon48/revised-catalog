@@ -1,0 +1,5 @@
+{
+  "title": "Remove HD Radio traffic",
+  "subtitle": "A US-only map screen, no longer loaded.",
+  "description": "HD Radio traffic maps exist only in the United States. Everywhere else the screen is dead weight at every start."
+}

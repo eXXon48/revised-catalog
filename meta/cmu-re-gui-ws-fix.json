@@ -1,0 +1,5 @@
+{
+  "title": "Screen error fix",
+  "subtitle": "Stops a stock bug from flooding the system log.",
+  "description": "The stock interface logs an error for nearly every message it handles. Fixing the mistake removes that busywork and frees processor time."
+}

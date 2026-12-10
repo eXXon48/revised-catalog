@@ -1,0 +1,5 @@
+{
+  "title": "Less logging",
+  "subtitle": "Warnings only, for a quicker start.",
+  "description": "By default the system records every step it takes, and writing all of that slows start-up. The log level drops to warnings; another level can be chosen. Takes effect after a restart."
+}

@@ -7,8 +7,9 @@
 #   MINISIGN_PW  release key password (piped to minisign; empty = unencrypted key)
 #   TRUST_DIR  dir holding keys.json + keys.json.minisig (root-signed)
 #   ROOT_PUB   root public key file for the final check (default: trust/root.pub)
+#   DEV_LIST   dev build only: file whose lines override catalog.list per repo (dev.list)
 #   Needs jq, minisign, tar.
-#   GH_TOKEN   for `gh release download`
+#   GH_TOKEN   for `gh release download` and the change notes (tools/notes.sh)
 # Output: <out>/{catalog.json,keys.json,keys.json.minisig,pkgs/*.rvp}; catalog.json is the unsigned
 # release list tools/publish.sh registers with the api (units never read it)
 # Any failed check aborts (set -e); nothing is half-published because CI only uploads on success.
@@ -35,10 +36,20 @@ allow='["title","subtitle","description","icon","screenshots","permissions","cha
 : >"$tmp/entries.jsonl"
 seen=" "
 
+# dev build: each dev.list line replaces the catalog.list line of the same repo, or is added
+if [ -n "${DEV_LIST-}" ]; then
+    awk 'FNR == NR { if (NF && $1 !~ /^#/) { r = $1; sub(/@.*/, "", r); dev[r] = 1 }; next }
+         { r = $1; sub(/@.*/, "", r); if (!(r in dev)) print }' "$DEV_LIST" "$list" >"$tmp/list"
+    cat "$DEV_LIST" >>"$tmp/list"
+    list=$tmp/list
+fi
+
 while read -r spec sha rest || [ -n "$spec" ]; do
     case "$spec" in ''|'#'*) continue ;; esac
     [ -z "$rest" ] || { echo "bad catalog.list line: $spec $sha $rest" >&2; exit 1; }
     case "$spec" in */*@*) ;; *) echo "bad spec (want owner/repo@tag): $spec" >&2; exit 1 ;; esac
+    # a dev/v* build embeds the dev root + hosts: never in a prod catalog
+    case "$spec" in *@dev/*) [ -n "${DEV_LIST-}" ] || { echo "dev build in a prod list: $spec" >&2; exit 1; } ;; esac
     case "$sha" in
         *[!0-9a-f]*|'') echo "bad sha256 for $spec" >&2; exit 1 ;;
     esac
@@ -86,10 +97,16 @@ while read -r spec sha rest || [ -n "$spec" ]; do
 
     # entry = manifest fields + url/size/hash, then allowlisted meta/<name>.json overrides
     size=$(wc -c <"$out/$rvp" | tr -d ' ')
-    jq -c --arg url "$rvp" --argjson size "$size" --arg h "$(cat "$tmp/c.hash")" '{
+    # source = the GitHub repo the release came from: every free package links its code
+    jq -c --arg url "$rvp" --argjson size "$size" --arg h "$(cat "$tmp/c.hash")" --arg src "https://github.com/$gh_repo" '{
         name, version, title: .name, subtitle: (.description // ""), author: (.author // ""),
         category: (.category // ""), targetCMU, depends: (.depends // ""), conflicts: (.conflicts // ""),
-        url: $url, size: $size, core_blake2b: $h}' "$tmp/manifest.json" >"$tmp/base.json"
+        url: $url, size: $size, core_blake2b: $h, source: $src,
+        owns: ([.files[]? | select(.type=="modify" and .apply=="whole-file") | .live])}
+        | if .owns == [] then del(.owns) else . end' "$tmp/manifest.json" >"$tmp/base.json"
+    # change notes from git: changes = this version's, history = the older versions' (tools/notes.sh)
+    sh "$repo/tools/notes.sh" "$gh_repo" "$tag" >"$tmp/notes.json" || echo '{"changes":[],"history":[]}' >"$tmp/notes.json"
+    jq -cs '.[0] + .[1]' "$tmp/base.json" "$tmp/notes.json" >"$tmp/b2" && mv "$tmp/b2" "$tmp/base.json"
     meta=$repo/meta/$name.json
     if [ -f "$meta" ]; then
         jq -e --argjson ok "$allow" 'type == "object" and ((keys - $ok) | length == 0)' "$meta" >/dev/null \

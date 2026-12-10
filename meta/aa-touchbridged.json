@@ -1,1 +1,8 @@
-{ "title": "Android Auto Touch" }
+{
+  "title": "Android Auto Touch",
+  "subtitle": "Tap and swipe instead of turning the knob.",
+  "description": "Stock Android Auto on this Mazda ignores the touchscreen. With this installed, maps, music and messages respond to your fingers, just like on a phone.",
+  "permissions": [
+    "input"
+  ]
+}

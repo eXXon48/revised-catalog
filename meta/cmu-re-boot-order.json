@@ -1,0 +1,5 @@
+{
+  "title": "Faster start-up order",
+  "subtitle": "What you need first starts first.",
+  "description": "At ignition the system launches dozens of services in a fixed order, many of them waiting on each other for nothing. The Home screen, Android Auto and CarPlay move to the front; diagnostics, USB music, DAB and AUX follow once the Home screen is up."
+}

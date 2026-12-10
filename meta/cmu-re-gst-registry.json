@@ -1,0 +1,5 @@
+{
+  "title": "Faster Android Auto start",
+  "subtitle": "Media components are checked once, not at every start.",
+  "description": "The media system rescans all of its audio and video plugins at each ignition. The result is now cached, so Android Auto becomes available a little sooner."
+}

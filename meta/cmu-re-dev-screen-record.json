@@ -1,0 +1,6 @@
+{
+  "title": "Screen recorder",
+  "subtitle": "Captures the car's display as H.264 video.",
+  "description": "24 frames per second, streamed over SSH or saved to a file. Encoding runs on the video hardware, so the interface stays smooth while recording. For developers.",
+  "devOnly": true
+}

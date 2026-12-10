@@ -1,0 +1,6 @@
+{
+  "title": "Navigation",
+  "subtitle": "Offline maps, address search and turn-by-turn routing.",
+  "description": "Replaces the stock navigation screen and works without a data connection. Maps come from OpenStreetMap and are read from the navigation SD card.",
+  "devOnly": true
+}
