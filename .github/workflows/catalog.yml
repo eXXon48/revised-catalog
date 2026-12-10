@@ -78,7 +78,8 @@ jobs:
 
   release:
     needs: tools
-    if: github.event_name == 'workflow_dispatch' && !inputs.dry_run   # publish only by hand: Run workflow, dry_run unticked
+    # publish only by hand, only from main: Run workflow on main, dry_run unticked
+    if: github.event_name == 'workflow_dispatch' && !inputs.dry_run && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: release
     steps:
