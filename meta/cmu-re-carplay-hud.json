@@ -1,6 +1,6 @@
 {
   "title": "CarPlay HUD",
   "subtitle": "CarPlay directions on the head-up display.",
-  "description": "Shows the next turn, its distance and the street from Apple Maps or Google Maps in CarPlay on the factory head-up display. After installing, forget the head unit on the iPhone and pair it again. Experimental.",
-  "devOnly": true
+  "description": "Shows the next turn, its distance and the street from Apple Maps or Google Maps in CarPlay on the factory head-up display. After installing, forget the head unit on the iPhone and pair it again.",
+  "beta": true
 }
