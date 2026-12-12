@@ -13,7 +13,7 @@ Every entry gets `source`: the `https://github.com/<repo>` of its `catalog.list`
 
 Change notes come from git (`tools/notes.sh`): the commit subjects between neighbouring tags. A `changes` in meta overrides the current version's.
 
-Optional `meta/<name>.json` (a JSON object) overrides or adds only these entry fields: `title`, `subtitle`, `description`, `icon`, `screenshots`, `permissions`, `changes`, `devOnly` (boolean; true lists the package only in the store's Developer section and installs it only in developer mode). Any other key aborts the build.
+Optional `meta/<name>.json` (a JSON object) overrides or adds only these entry fields: `title`, `subtitle`, `description`, `icon`, `screenshots`, `permissions`, `changes`, `devOnly` (boolean; true lists the package only in the store's Developer section and installs it only in developer mode), `beta` (boolean; true offers the package only to cars with Beta apps turned on in the Store or on the cmu-revised.com account, and marks it as beta; not together with `devOnly`). Any other key aborts the build.
 
 ## Dev and prod
 

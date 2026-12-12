@@ -32,7 +32,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 seq=$(date -u +%s)
-allow='["title","subtitle","description","icon","screenshots","permissions","changes","devOnly"]'
+allow='["title","subtitle","description","icon","screenshots","permissions","changes","devOnly","beta"]'
 : >"$tmp/entries.jsonl"
 seen=" "
 
@@ -114,9 +114,10 @@ while read -r spec sha rest || [ -n "$spec" ]; do
         jq -e 'all(.title, .subtitle, .description; . == null or type == "string")
             and all(.screenshots, .permissions, .changes; . == null or type == "array")
             and (.icon | . == null or type == "string" or type == "object")
-            and (.devOnly | . == null or type == "boolean")' "$meta" >/dev/null             || { echo "$meta ($name): title/subtitle/description must be strings, screenshots/permissions/changes arrays, icon a string, object or null, devOnly a boolean" >&2; exit 1; }
-        # devOnly only when true (absent = false in the daemon)
-        jq -cs '.[0] * (.[1] | if .devOnly == true then . else del(.devOnly) end)' "$tmp/base.json" "$meta" >>"$tmp/entries.jsonl"
+            and all(.devOnly, .beta; . == null or type == "boolean")
+            and ((.devOnly == true and .beta == true) | not)' "$meta" >/dev/null             || { echo "$meta ($name): title/subtitle/description must be strings, screenshots/permissions/changes arrays, icon a string, object or null, devOnly and beta booleans, not both true" >&2; exit 1; }
+        # devOnly and beta only when true (absent = false in the api and the daemon)
+        jq -cs '.[0] * (.[1] | if .devOnly == true then . else del(.devOnly) end | if .beta == true then . else del(.beta) end)' "$tmp/base.json" "$meta" >>"$tmp/entries.jsonl"
     else
         cat "$tmp/base.json" >>"$tmp/entries.jsonl"
     fi
