@@ -1,0 +1,6 @@
+{
+  "title": "Android Auto HUD",
+  "subtitle": "Android Auto directions on the head-up display.",
+  "description": "Shows the next turn, its distance and the street from Google Maps or Waze in Android Auto on the factory head-up display.",
+  "beta": true
+}
