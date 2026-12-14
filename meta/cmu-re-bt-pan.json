@@ -1,6 +1,5 @@
 {
   "title": "Bluetooth internet",
   "subtitle": "Internet through the phone's Bluetooth tethering when Wi-Fi has none.",
-  "description": "When the Wi-Fi network has no internet, the head unit goes online through the phone's Bluetooth tethering (PAN) and switches back once Wi-Fi works again. An icon in the status bar shows when Bluetooth carries the traffic. Turn on Bluetooth tethering on the phone.",
-  "beta": true
+  "description": "When the Wi-Fi network has no internet, the head unit goes online through the phone's Bluetooth tethering (PAN) and switches back once Wi-Fi works again. An icon in the status bar shows when Bluetooth carries the traffic. Turn on Bluetooth tethering on the phone."
 }
