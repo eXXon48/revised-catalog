@@ -9,6 +9,8 @@ Catalog of CMU-Revised packages.
 3. A same-repo PR (fork PRs are skipped: no secrets) runs a dry-run: `tools/build.sh` with throwaway keys. It downloads each listed release, checks the hash, signs, and verifies the result. The output is uploaded as an artifact; nothing real is signed.
 4. Every push to `main` runs the dry-run again. Publishing is manual: Actions → catalog → Run workflow on `main` with `dry_run` unticked. The `release` job (GitHub Environment `release`, owner approval) then does the same with the real release key: it signs every package core, builds `catalog.json`, signs it, and uploads `out/`. Deploy to cmu-revised.com is not part of this repo yet.
 
+One release can carry several packages (the skin in each accent colour, for example). A line then names the package after the tag: `owner/repo@tag#package sha256`. Only `<package>-<tag version>.rvp` is downloaded, its manifest name must be `<package>`, and `<package>` must be the repo name or start with `<repo name>-`. In `dev.list` such a line overrides the `catalog.list` line with the same repo and package. Tests for the line parser: `sh tools/spec_test.sh`.
+
 Every entry gets `source`: the `https://github.com/<repo>` of its `catalog.list` line, so the Store links each package's code.
 
 Change notes come from git (`tools/notes.sh`): the commit subjects between neighbouring tags. A `changes` in meta overrides the current version's.

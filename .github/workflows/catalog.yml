@@ -63,6 +63,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Test the line parser
+        run: sh tools/spec_test.sh
       - name: Install minisign
         run: sudo apt-get update && sudo apt-get install -y minisign
       - uses: actions/download-artifact@v4

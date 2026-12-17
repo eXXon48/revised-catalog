@@ -21,6 +21,7 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 pw=${MINISIGN_PW-}
 root_pub=${ROOT_PUB:-$repo/trust/root.pub}
 list=$repo/catalog.list
+. "$repo/tools/spec.sh"
 
 sign() { # sign <file> <sigfile> <trusted comment>
     printf '%s\n' "$pw" | minisign -S -H -s "$SIGN_KEY" -m "$1" -x "$2" -t "$3" >/dev/null
@@ -36,30 +37,35 @@ allow='["title","subtitle","description","icon","screenshots","permissions","cha
 : >"$tmp/entries.jsonl"
 seen=" "
 
-# dev build: each dev.list line replaces the catalog.list line of the same repo, or is added
+# dev build: each dev.list line replaces the catalog.list line of the same repo and package, or is added
 if [ -n "${DEV_LIST-}" ]; then
-    awk 'FNR == NR { if (NF && $1 !~ /^#/) { r = $1; sub(/@.*/, "", r); dev[r] = 1 }; next }
-         { r = $1; sub(/@.*/, "", r); if (!(r in dev)) print }' "$DEV_LIST" "$list" >"$tmp/list"
-    cat "$DEV_LIST" >>"$tmp/list"
+    dev_merge "$DEV_LIST" "$list" >"$tmp/list"
     list=$tmp/list
 fi
 
 while read -r spec sha rest || [ -n "$spec" ]; do
     case "$spec" in ''|'#'*) continue ;; esac
     [ -z "$rest" ] || { echo "bad catalog.list line: $spec $sha $rest" >&2; exit 1; }
-    case "$spec" in */*@*) ;; *) echo "bad spec (want owner/repo@tag): $spec" >&2; exit 1 ;; esac
+    case "$spec" in */*@*) ;; *) echo "bad spec (want owner/repo@tag[#package]): $spec" >&2; exit 1 ;; esac
     # a dev/v* build embeds the dev root + hosts: never in a prod catalog
     case "$spec" in *@dev/*) [ -n "${DEV_LIST-}" ] || { echo "dev build in a prod list: $spec" >&2; exit 1; } ;; esac
     case "$sha" in
         *[!0-9a-f]*|'') echo "bad sha256 for $spec" >&2; exit 1 ;;
     esac
     [ ${#sha} -eq 64 ] || { echo "bad sha256 length for $spec" >&2; exit 1; }
-    gh_repo=${spec%@*}; tag=${spec#*@}
+    gh_repo=$(spec_repo "$spec"); tag=$(spec_tag "$spec"); pkg=$(spec_pkg "$spec")
+    tv=${tag#dev/}; tv=${tv#v}
     echo "== $spec"
 
-    # 1. download: exactly one .rvp
+    # 1. download: exactly one .rvp, or with #package the one named <package>-<tag version>.rvp
     dl=$tmp/dl; rm -rf "$dl"; mkdir -p "$dl"
-    gh release download "$tag" -R "$gh_repo" -p '*.rvp' -D "$dl"
+    if [ -n "$pkg" ]; then
+        printf '%s
+' "$pkg" | grep -Eqx '[a-z0-9][a-z0-9._-]{0,63}' || { echo "$spec: bad package name $pkg" >&2; exit 1; }
+        gh release download "$tag" -R "$gh_repo" -p "$pkg-$tv.rvp" -D "$dl"
+    else
+        gh release download "$tag" -R "$gh_repo" -p '*.rvp' -D "$dl"
+    fi
     set -- "$dl"/*.rvp
     [ $# -eq 1 ] && [ -f "$1" ] || { echo "$spec: want exactly one .rvp asset, got $#" >&2; exit 1; }
     in=$1
@@ -80,14 +86,18 @@ while read -r spec sha rest || [ -n "$spec" ]; do
     printf '%s\n' "$ver" | grep -Eqx '[0-9A-Za-z][0-9A-Za-z.+~-]{0,63}' || { echo "$spec: bad version $ver" >&2; exit 1; }
     # the cmu-re- prefix (and the short name of a cmu-re-* repo) belongs to the first-party owner only
     base=${gh_repo#*/}
-    if [ "${gh_repo%%/*}" = eXXon48 ]; then
+    if [ -n "$pkg" ]; then
+        # one release, several packages: each is named after the repo, alone or with a suffix
+        [ "$name" = "$pkg" ] || { echo "$spec: manifest name $name is not $pkg" >&2; exit 1; }
+        case $pkg in "$base"|"$base"-*) ;; *) echo "$spec: package $pkg does not start with repo name $base" >&2; exit 1 ;; esac
+        [ "${gh_repo%%/*}" = eXXon48 ] || case $name in cmu-re-*) echo "$spec: the cmu-re- prefix is reserved" >&2; exit 1 ;; esac
+    elif [ "${gh_repo%%/*}" = eXXon48 ]; then
         [ "$name" = "$base" ] || [ "cmu-re-$name" = "$base" ] \
             || { echo "$spec: package $name does not match repo $base (want $base or ${base#cmu-re-})" >&2; exit 1; }
     else
         case $name in cmu-re-*) echo "$spec: the cmu-re- prefix is reserved" >&2; exit 1 ;; esac
         [ "$name" = "$base" ] || { echo "$spec: package $name does not match repo $base" >&2; exit 1; }
     fi
-    tv=${tag#dev/}; tv=${tv#v}
     [ "$ver" = "$tv" ] || { echo "$spec: manifest version $ver does not match tag $tag" >&2; exit 1; }
     case "$seen" in *" $name "*) echo "duplicate package $name" >&2; exit 1 ;; esac
     seen="$seen$name "
