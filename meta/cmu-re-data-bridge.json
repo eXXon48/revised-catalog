@@ -1,0 +1,5 @@
+{
+  "title": "Data bridge",
+  "subtitle": "Now playing and recent calls on the Home screen.",
+  "description": "Feeds the Home screen widgets: the active audio source with its title, artist, cover and playback controls, and the latest calls with missed calls first. Takes effect after a restart."
+}
