@@ -41,7 +41,7 @@ jq -c '.packages[]' "$out/catalog.json" | while read -r e; do
         up "$out/$(printf '%s' "$e" | jq -r .url)" "$key"
     fi
     # ponytail: icon / screenshots not sent (no meta uses them yet); upload + prefix DL_BASE when one does
-    body=$(printf '%s' "$e" | jq -c --arg u "$dl/$key" '{name, version, url: $u, size, core_blake2b, depends, conflicts,
+    body=$(printf '%s' "$e" | jq -c --arg u "$dl/$key" '{name, version, url: $u, size, core_blake2b, depends, conflicts, provides: (.provides // ""),
         targetCMU, devOnly: (.devOnly // false), beta: (.beta // false), title, subtitle, category, author,
         description: (.description // ""), permissions: (.permissions // []), changes: (.changes // []), history: (.history // [])} + (if .source then {source} else {} end)')
     code=$(curl -sS -o "$resp" -w '%{http_code}' -X POST -H "authorization: Bearer $CI_TOKEN" \

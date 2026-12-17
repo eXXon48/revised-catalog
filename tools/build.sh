@@ -100,7 +100,7 @@ while read -r spec sha rest || [ -n "$spec" ]; do
     # source = the GitHub repo the release came from: every free package links its code
     jq -c --arg url "$rvp" --argjson size "$size" --arg h "$(cat "$tmp/c.hash")" --arg src "https://github.com/$gh_repo" '{
         name, version, title: .name, subtitle: (.description // ""), author: (.author // ""),
-        category: (.category // ""), targetCMU, depends: (.depends // ""), conflicts: (.conflicts // ""),
+        category: (.category // ""), targetCMU, depends: (.depends // ""), conflicts: (.conflicts // ""), provides: (.provides // ""),
         url: $url, size: $size, core_blake2b: $h, source: $src,
         owns: ([.files[]? | select(.type=="modify" and .apply=="whole-file") | .live])}
         | if .owns == [] then del(.owns) else . end' "$tmp/manifest.json" >"$tmp/base.json"
