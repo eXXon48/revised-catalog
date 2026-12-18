@@ -25,7 +25,7 @@ permissions:
 
 env:
   # cmu-re-store rev that provides rvp-pack / rvp-verify
-  RVP_STORE_REV: b072a6abc16482823f5b859fa83e0582d2fa9fd2
+  RVP_STORE_REV: 30b4abc778113fb855d3911f4e58891b08910482
 
 jobs:
   # Runs no code from this repo: only the pinned store rev, so a PR cannot read STORE_READ_TOKEN.

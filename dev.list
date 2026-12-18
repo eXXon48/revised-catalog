@@ -1,7 +1,7 @@
 # Dev overrides for catalog.list (used only on develop: dry-run + publish-dev).
 # Same format: repo@tag sha256. A line here replaces the catalog.list line of the same repo, or adds one.
 # The dev store build goes here, e.g.  eXXon48/cmu-re-store@dev/v0.7.0.1 <sha256 of its .rvp>
-eXXon48/cmu-re-store@dev/v1.19.0.0 888b02281fe0040334152038d69200bf08ef396e29ad4c17a53fbb7c8728b51b
+eXXon48/cmu-re-store@dev/v1.20.0.0 a12b2929738ef5dd13bce2b83f4ba97c706bb2c4e1588b9f469c31256310ab47
 eXXon48/cmu-re-dev-bridge@dev/v1.0.1 f140e4b6195dbdeec8265a1640c92ffb9117f14a5f811867aec682a72ad320ca
 eXXon48/cmu-re-gui-speedup@dev/v0.2.0 05d678107c3a8a632735d0191afc74c7b6a9ecc65a2075ec37b94021a4675a5f
 eXXon48/cmu-re-dev-ssh@dev/v1.3.0 911c1f89f524c7d79a04240ab27fa9d6a8a0706cad306d4c1566aba41b9f69b7
@@ -36,8 +36,10 @@ eXXon48/cmu-re-navi@dev/v1.4.23 fdd142dda46cf3cb1722dad5430151f516db381fe002156c
 eXXon48/cmu-re-carplay-hud@dev/v0.1.0 64cfcb294d2ef911fedf3e9249a36246d2a8cf9f9cf3da9e93c149b8c3b933cb
 eXXon48/cmu-re-bt-pan@dev/v0.1.1 c92b79abc126ca346d989d37837e8ef5b303d8a2d6d55d5ab5fc2913a9e95d10
 eXXon48/cmu-re-aa-hud@dev/v0.2.0 2aa1379444882fc270df13f71a7026b541484a69303466e3dfbe0ffc087a7125
-eXXon48/cmu-re-data-bridge@dev/v0.1.5 d1b23047e3eb044a0502db8cf8c1bc737f829ccb8d2f0395971b3e7b85f0e54e
-eXXon48/cmu-re-home-ribbon@dev/v0.1.1 b63b02b8a6e69e818768779b234c13a53df2f5b470e628af139f11e4399fada0
-eXXon48/cmu-re-home-grid@dev/v0.1.0 59802bb119ccd69fdb3eacb8389532ea3256ba8f5e327efd7276505e651d35fe
-eXXon48/cmu-re-home-dashboard@dev/v0.1.0 41dce1a06b3b3a5c5a3cee938c4c7f87d8839511781b0964b058c109ccfd37ad
-eXXon48/cmu-re-home-minimal@dev/v0.1.1 fb8b6bcb63fc84c247409d91af45dd4c66a4cced2775053e70cfe18e6446b357
+eXXon48/cmu-re-data-bridge@dev/v0.1.6 32005f9ad6c8d0d81614e6ec7679daac857791e59c51a7c32c06806557cea2f7
+eXXon48/cmu-re-home-ribbon@dev/v0.1.2 81d3d6a8987a73eaeb42eebe8a42fb67c7acce9c04633ca7359c786eb0f38d6d
+eXXon48/cmu-re-home-grid@dev/v0.2.1 5636750ba2a55f4d9cd7259c9f65e00804517de96f98c2676a8af897bca0d791
+eXXon48/cmu-re-home-dashboard@dev/v0.2.0 29c59c8aabf3c48a766aab1e45b77ac1274cd1e3ffd7305e48eb90ed4d760bf1
+eXXon48/cmu-re-home-minimal@dev/v0.1.2 b43562d3912666009a03103879b1247cfad3198af0a374fb021483900c8bd547
+eXXon48/cmu-re-home-revolver@dev/v0.1.1 d4c41380cd4b66d4e65c3b371c670abce90d7698af15e4843be53f9380305e8c
+eXXon48/cmu-re-widget-clock@dev/v0.1.0 94020d7ea15b6754e29a284e675d5034e5689ade2460c0ff611901fd3292e27a
