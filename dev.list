@@ -25,7 +25,13 @@ eXXon48/cmu-re-speedup-boot@dev/v0.6.0 7dbb219ecaa3dcdaa7ae58d75c386eacd8a40bd33
 eXXon48/cmu-re-speedup-boot-max@dev/v0.6.0 ad8149b7398bea029e4aa7772b422029b22fc7252ce12ae7b78adb009a70580b
 eXXon48/cmu-re-aa-touchbridged@dev/v5.0.1 dd4ff77177020aa1d9823cefc8ea0d2bdfc4da76a20be24e109efa8bb05f0954
 eXXon48/cmu-re-dev-screen-record@dev/v0.1.2 b61fb8ab4b8830d40756bd5a06a89b6af326c60dd6964d1d408e26d6a6e269b4
-eXXon48/cmu-re-skin-revised@dev/v2.0.0 c202dae123908a4fbf5e96d0c7193642f4d9c7d9870a461f4b558432cd7f7827
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised 773756dae8d6a68b01e1f007a2aa2cc067d6cf9f18d5b7c646644f20526d6b7b
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised-blue 8672a4dc3dbf06fafa0d1a516a8d1bdc2b525862a97e8548a04dc701258444fb
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised-green 5339a63fedb29a20e39710259b61bc67a102eab315f5c064bc24b72d75792d10
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised-orange 8b5450db1ac40b851839a34892a55301e2d68bb04dd3ffea8944705b350ed0ee
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised-violet 330c1065ad80daac396e668d6b3351d638c45f3b8cc111d4291abb4a5cb97a3a
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised-teal 96ee6833d0bab89d396adf70a18f8a12f5f3567ee5a8a656888f0319b590a1e3
+eXXon48/cmu-re-skin-revised@dev/v2.1.0#cmu-re-skin-revised-gray dd2d176e0b4e945783f1728012449e634f6b9289430468ff14876be28a1893e2
 eXXon48/cmu-re-navi@dev/v1.4.23 fdd142dda46cf3cb1722dad5430151f516db381fe002156cc1a8a87c062417de
 eXXon48/cmu-re-carplay-hud@dev/v0.1.0 64cfcb294d2ef911fedf3e9249a36246d2a8cf9f9cf3da9e93c149b8c3b933cb
 eXXon48/cmu-re-bt-pan@dev/v0.1.1 c92b79abc126ca346d989d37837e8ef5b303d8a2d6d55d5ab5fc2913a9e95d10
