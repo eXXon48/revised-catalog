@@ -60,8 +60,7 @@ while read -r spec sha rest || [ -n "$spec" ]; do
     # 1. download: exactly one .rvp, or with #package the one named <package>-<tag version>.rvp
     dl=$tmp/dl; rm -rf "$dl"; mkdir -p "$dl"
     if [ -n "$pkg" ]; then
-        printf '%s
-' "$pkg" | grep -Eqx '[a-z0-9][a-z0-9._-]{0,63}' || { echo "$spec: bad package name $pkg" >&2; exit 1; }
+        printf '%s\n' "$pkg" | grep -Eqx '[a-z0-9][a-z0-9._-]{0,63}' || { echo "$spec: bad package name $pkg" >&2; exit 1; }
         gh release download "$tag" -R "$gh_repo" -p "$pkg-$tv.rvp" -D "$dl"
     else
         gh release download "$tag" -R "$gh_repo" -p '*.rvp' -D "$dl"
