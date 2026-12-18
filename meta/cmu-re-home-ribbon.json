@@ -1,0 +1,5 @@
+{
+  "title": "Card ribbon",
+  "subtitle": "Home screen as a ribbon of cards.",
+  "description": "Replaces the Home drum with a horizontal ribbon: the focused entry in the centre at full size, its neighbours smaller on either side, live lines from Home widgets on the cards. Turn the knob to move, press to open. Needs the Revised skin."
+}
