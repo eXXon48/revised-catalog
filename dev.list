@@ -1,7 +1,7 @@
 # Dev overrides for catalog.list (used only on develop: dry-run + publish-dev).
 # Same format: repo@tag sha256. A line here replaces the catalog.list line of the same repo, or adds one.
 # The dev store build goes here, e.g.  eXXon48/cmu-re-store@dev/v0.7.0.1 <sha256 of its .rvp>
-eXXon48/cmu-re-store@dev/v1.21.1.0 3db03378caadcca593506dc4c2a6d22f46707987a0f1a6f7948858a665b20ca2
+eXXon48/cmu-re-store@dev/v1.21.2.0 174844aec6c5a1b078f51dbe797881afe08d10169cf233045aa94c36f907d439
 eXXon48/cmu-re-dev-bridge@dev/v1.0.1 f140e4b6195dbdeec8265a1640c92ffb9117f14a5f811867aec682a72ad320ca
 eXXon48/cmu-re-gui-speedup@dev/v0.2.0 05d678107c3a8a632735d0191afc74c7b6a9ecc65a2075ec37b94021a4675a5f
 eXXon48/cmu-re-dev-ssh@dev/v1.3.0 911c1f89f524c7d79a04240ab27fa9d6a8a0706cad306d4c1566aba41b9f69b7
@@ -41,5 +41,5 @@ eXXon48/cmu-re-home-ribbon@dev/v0.1.5 0dadb6d485174b9feb16a68bc71d49224416bf53e3
 eXXon48/cmu-re-home-grid@dev/v0.2.2 cd8459bc5f5da978ba802e185a206e4bb6971fdf51f6dcd008993eccdf13c6ae
 eXXon48/cmu-re-home-dashboard@dev/v0.2.1 1ca59b0f4be55dda36362a979e9c89c12f19892b4a66f69c69217abc3f9086f7
 eXXon48/cmu-re-home-minimal@dev/v0.1.3 f2f50014331f49525a7d37817f98ca30604ea5f5cb905272be3b95ce58218298
-eXXon48/cmu-re-home-revolver@dev/v0.1.5 7110739fbcef362be5eaf1ada2d425a31ecde4329694188225b537ec8d3f4f84
+eXXon48/cmu-re-home-revolver@dev/v0.1.6 1761035f4895a41a7c7e0b3004ddddd4b5b0baf1f687fe90a75cfef9912edcdc
 eXXon48/cmu-re-widget-clock@dev/v0.1.0 94020d7ea15b6754e29a284e675d5034e5689ade2460c0ff611901fd3292e27a
