@@ -25,6 +25,7 @@ permissions:
 
 env:
   # cmu-re-store rev that provides rvp-pack / rvp-verify
+  # (paid packages need a rev with `rvp-pack --mark-paid`)
   RVP_STORE_REV: 30b4abc778113fb855d3911f4e58891b08910482
 
 jobs:
@@ -84,13 +85,15 @@ jobs:
         run: |
           chmod +x bin/rvp-pack bin/rvp-verify
           RVP_BIN=$PWD/bin tools/dry-run.sh out
+      # paid packages never go into an artifact (publish still needs out/paid, so copy)
+      - name: Copy the catalog without paid packages
+        run: cp -r out artifact && rm -rf artifact/paid
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-dry-run
-          # paid packages never go into an artifact
           path: |
-            out/
-            !out/paid/
+            artifact/
+            !artifact/paid/
 
   release:
     needs: tools
@@ -130,13 +133,15 @@ jobs:
           printf '%s\n' "$MINISIGN_PW" | minisign -R -s "$key" -p "$pub" >/dev/null
           grep -qF "$(sed -n 2p "$pub")" trust/keys.json || { echo "::error::release key not listed in trust/keys.json"; exit 1; }
           RVP_BIN=$PWD/bin SIGN_KEY=$key SIGN_PUB=$pub TRUST_DIR=trust ROOT_PUB=trust/root.pub tools/build.sh out
+      # paid packages never go into an artifact (publish still needs out/paid, so copy)
+      - name: Copy the catalog without paid packages
+        run: cp -r out artifact && rm -rf artifact/paid
       - uses: actions/upload-artifact@v4
         with:
           name: catalog
-          # paid packages never go into an artifact
           path: |
-            out/
-            !out/paid/
+            artifact/
+            !artifact/paid/
       # dl bucket (R2) + api registry; secrets set by the owner in Environment `release`. aws cli is preinstalled.
       - name: Publish (R2 upload + POST ci/releases)
         env:
@@ -193,13 +198,15 @@ jobs:
           printf '%s\n' "$MINISIGN_PW" | minisign -R -s "$key" -p "$pub" >/dev/null
           grep -qF "$(sed -n 2p "$pub")" trust-dev/keys.json || { echo "::error::dev release key not listed in trust-dev/keys.json"; exit 1; }
           DEV_LIST=dev.list RVP_BIN=$PWD/bin SIGN_KEY=$key SIGN_PUB=$pub TRUST_DIR=trust-dev ROOT_PUB=trust-dev/root.pub tools/build.sh out
+      # paid packages never go into an artifact (publish still needs out/paid, so copy)
+      - name: Copy the catalog without paid packages
+        run: cp -r out artifact && rm -rf artifact/paid
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-dev
-          # paid packages never go into an artifact
           path: |
-            out/
-            !out/paid/
+            artifact/
+            !artifact/paid/
       - name: Publish to dev (R2 upload + POST ci/releases)
         env:
           API: https://dev-api.cmu-revised.com/v1

@@ -17,9 +17,9 @@ out=$1
 : "${API:?}" "${CI_TOKEN:?}" "${DL_BASE:?}"
 dl=${DL_BASE%/}
 
-up() { # up <file> <key> [bucket]
+up() { # up <file> <key> <bucket>
     [ "${NO_UPLOAD-}" = 1 ] && return 0
-    aws s3 cp --only-show-errors --endpoint-url "$R2_ENDPOINT" "$1" "s3://${3:-$R2_BUCKET}/$2"
+    aws s3 cp --only-show-errors --endpoint-url "$R2_ENDPOINT" "$1" "s3://${3:?}/$2"
 }
 exists() { # exists <key> <bucket>: the object is already in the bucket
     [ "${NO_UPLOAD-}" = 1 ] && return 1
@@ -29,11 +29,12 @@ exists() { # exists <key> <bucket>: the object is already in the bucket
 # before any upload: a paid package must never fall back to the public bucket
 if [ "${NO_UPLOAD-}" != 1 ] && jq -e 'any(.packages[]; .paid == true)' "$out/catalog.json" >/dev/null; then
     : "${R2_BUCKET_PAID:?}"
+    [ "$R2_BUCKET_PAID" != "${R2_BUCKET-}" ] || { echo "R2_BUCKET_PAID must differ from R2_BUCKET" >&2; exit 1; }
 fi
 
 # keys first: a daemon that sees a new release must already find the keys that signed it
-up "$out/keys.json" keys.json
-up "$out/keys.json.minisig" keys.json.minisig
+up "$out/keys.json" keys.json "${R2_BUCKET-}"
+up "$out/keys.json.minisig" keys.json.minisig "${R2_BUCKET-}"
 
 resp=$(mktemp)
 trap 'rm -f "$resp"' EXIT
@@ -41,7 +42,8 @@ jq -c '.packages[]' "$out/catalog.json" | while read -r e; do
     name=$(printf '%s' "$e" | jq -r .name)
     ver=$(printf '%s' "$e" | jq -r .version)
     key=pkgs/$name/$ver.rvp
-    if [ "$(printf '%s' "$e" | jq -r .paid)" = true ]; then
+    paid=$(printf '%s' "$e" | jq -r .paid)
+    if [ "$paid" = true ]; then
         bucket=${R2_BUCKET_PAID-} url=paid:$key
     else
         bucket=${R2_BUCKET-} url=$dl/$key
@@ -59,7 +61,13 @@ jq -c '.packages[]' "$out/catalog.json" | while read -r e; do
         -H 'content-type: application/json' --data "$body" "$API/ci/releases")
     case $code in
         201) echo "registered $name $ver" ;;
-        409) echo "exists $name $ver" ;;
+        409)
+            # the registry keeps the first url: a version released as free cannot turn paid
+            if [ "$paid" = true ] && exists "$key" "${R2_BUCKET-}"; then
+                echo "$name $ver: already published free ($key is in the public bucket); bump the version" >&2
+                exit 1
+            fi
+            echo "exists $name $ver" ;;
         *) echo "$name $ver: http $code $(cat "$resp")" >&2; exit 1 ;;
     esac
 done
