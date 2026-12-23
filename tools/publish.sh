@@ -10,7 +10,9 @@
 #   NO_UPLOAD=1  skip the upload (register only: local api test)
 #   Needs jq, curl, aws (unless NO_UPLOAD).
 # An already registered name@version (409) is skipped: re-running after a partial publish is safe.
-# A published name@version is immutable: a package object already in the bucket is never overwritten.
+# A published name@version is immutable: a package object already in the bucket is never overwritten, and it
+# stays free or paid as first published (the api refuses a changed flag with 422 paid_changed). Turning a
+# package paid or free takes a new version; a catalog that does not have one is refused before any upload.
 set -eu
 [ $# -eq 1 ] || { echo "usage: $0 <out_dir>" >&2; exit 2; }
 out=$1
@@ -31,6 +33,15 @@ if [ "${NO_UPLOAD-}" != 1 ] && jq -e 'any(.packages[]; .paid == true)' "$out/cat
     : "${R2_BUCKET_PAID:?}"
     [ "$R2_BUCKET_PAID" != "${R2_BUCKET-}" ] || { echo "R2_BUCKET_PAID must differ from R2_BUCKET" >&2; exit 1; }
 fi
+
+# before any upload: a version already in the other bucket was published with the other paid flag
+flipped=$(jq -r '.packages[] | "\(.name) \(.version) \(.paid == true)"' "$out/catalog.json" | while read -r name ver paid; do
+    if [ "$paid" = true ]; then other=${R2_BUCKET-} was=free; else other=${R2_BUCKET_PAID-} was=paid; fi
+    if [ -n "$other" ] && exists "pkgs/$name/$ver.rvp" "$other"; then
+        echo "$name $ver: already published $was (in bucket $other); bump the version"
+    fi
+done)
+[ -z "$flipped" ] || { echo "$flipped" >&2; exit 1; }
 
 # keys first: a daemon that sees a new release must already find the keys that signed it
 up "$out/keys.json" keys.json "${R2_BUCKET-}"
@@ -61,13 +72,7 @@ jq -c '.packages[]' "$out/catalog.json" | while read -r e; do
         -H 'content-type: application/json' --data "$body" "$API/ci/releases")
     case $code in
         201) echo "registered $name $ver" ;;
-        409)
-            # the registry keeps the first url: a version released as free cannot turn paid
-            if [ "$paid" = true ] && exists "$key" "${R2_BUCKET-}"; then
-                echo "$name $ver: already published free ($key is in the public bucket); bump the version" >&2
-                exit 1
-            fi
-            echo "exists $name $ver" ;;
+        409) echo "exists $name $ver" ;;
         *) echo "$name $ver: http $code $(cat "$resp")" >&2; exit 1 ;;
     esac
 done

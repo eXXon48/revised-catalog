@@ -8,19 +8,22 @@ trap 'rm -rf "$t"' EXIT
 export LOG="$t/aws.log" BODIES="$t/bodies"
 mkdir -p "$t/bin" "$t/out/pkgs" "$t/out/paid"
 
-# head-object succeeds with EXISTS=1, or for the bucket named in IN
+# head-object succeeds for every "<bucket>/<key>" listed in HAVE
 cat >"$t/bin/aws" <<'EOF'
 #!/bin/sh
 echo "$*" >>"$LOG"
 [ "$1" != s3api ] && exit 0
-[ "${EXISTS-}" = 1 ] && exit 0
-case " $* " in *" --bucket ${IN:-none} "*) exit 0 ;; esac
+while [ $# -gt 0 ]; do
+    case $1 in --bucket) b=$2 ;; --key) k=$2 ;; esac
+    shift
+done
+case " ${HAVE-} " in *" $b/$k "*) exit 0 ;; esac
 exit 1
 EOF
 cat >"$t/bin/curl" <<'EOF'
 #!/bin/sh
 while [ $# -gt 0 ]; do
-    case $1 in --data) echo "$2" >>"$BODIES"; shift ;; esac
+    case $1 in --data) echo "$2" >>"$BODIES"; shift ;; -o) printf %s "${RESP-}" >"$2"; shift ;; esac
     shift
 done
 printf %s "${CODE:-201}"
@@ -36,18 +39,20 @@ cat >"$t/out/catalog.json" <<'EOF'
 EOF
 touch "$t/out/keys.json" "$t/out/keys.json.minisig" "$t/out/pkgs/free-1.0.0.rvp" "$t/out/paid/look-2.0.0.rvp"
 
-publish() { # R2_BUCKET_PAID, EXISTS, IN and CODE come from the caller
+publish() { # R2_BUCKET_PAID, HAVE, CODE and RESP come from the caller
     : >"$LOG"; : >"$BODIES"
     API=http://api CI_TOKEN=x DL_BASE=https://dl R2_BUCKET=pub R2_ENDPOINT=http://r2 \
         sh "$tools/publish.sh" "$t/out" >"$t/log" 2>&1
 }
 body() { jq -se --arg n "$1" "any(.[]; .name == \$n and ($2))" "$BODIES" >/dev/null; }
-# every aws call that names the paid package goes to the private bucket
-private() { grep -q look "$LOG" && ! grep look "$LOG" | grep -Eq 's3://pub/|--bucket pub '; }
+# every upload of the paid package goes to the private bucket
+private() { grep -q look "$LOG" && ! grep look "$LOG" | grep -q 's3://pub/'; }
 no_upload() { ! grep -q 'rvp s3://' "$LOG"; }
 refused() { ! publish && grep -q R2_BUCKET_PAID "$t/log" && [ ! -s "$LOG" ]; }
 
-published_free() { ! publish && grep -q 'bump the version' "$t/log"; }
+# refused for package $1 with nothing uploaded or registered, keys included
+preflight() { ! publish && grep -q "$1: .*bump the version" "$t/log" && ! grep -q 's3 cp' "$LOG" && [ ! -s "$BODIES" ]; }
+paid_changed() { ! publish && grep -q 'http 422 .*paid_changed' "$t/log"; }
 same_bucket() { ! publish && grep -q 'must differ' "$t/log" && [ ! -s "$LOG" ]; }
 
 fail=0
@@ -66,17 +71,23 @@ check "paid body" body look '.url == "paid:pkgs/look/2.0.0.rvp" and .paid == tru
 check "free body" body free '.url == "https://dl/pkgs/free/1.0.0.rvp" and (has("paid") | not) and .provides == ""
     and .owns == [] and .source == "https://github.com/o/free"'
 
-export EXISTS=1
+export HAVE="pub/pkgs/free/1.0.0.rvp priv/pkgs/look/2.0.0.rvp"
 check "re-run" publish
 check "re-run: private bucket only" private
 check "re-run: no package re-uploaded" no_upload
-unset EXISTS
+CODE=409
+export CODE
+check "re-run: 409 on every entry" publish
+unset CODE
+export HAVE=pub/pkgs/look/2.0.0.rvp
+check "paid version already published free is refused before any upload" preflight 'look 2.0.0'
+export HAVE=priv/pkgs/free/1.0.0.rvp
+check "free version already published paid is refused before any upload" preflight 'free 1.0.0'
+unset HAVE
 
-export CODE=409
-check "409 on every entry, not in the public bucket" publish
-export IN=pub
-check "409: paid version already published free is refused" published_free
-unset CODE IN
+export CODE=422 RESP='{"error":"paid_changed"}'
+check "paid flag refused by the api stops the publish" paid_changed
+unset CODE RESP
 
 export R2_BUCKET_PAID=pub
 check "paid bucket equal to the public one is refused before any upload" same_bucket

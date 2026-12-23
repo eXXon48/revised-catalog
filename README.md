@@ -19,7 +19,7 @@ Optional `meta/<name>.json` (a JSON object) overrides or adds only these entry f
 
 ## Paid packages
 
-`"paid": true` in `meta/<name>.json` makes a package paid. `tools/build.sh` writes `paid: true` into the manifest before signing, so the signature covers the flag, drops `source` from the entry and puts the file in `out/paid/`, which the workflow leaves out of its artifacts. `tools/publish.sh` uploads it only to the private bucket (`R2_BUCKET_PAID`: `revised-pkgs-priv`, dev `revised-pkgs-priv-dev`) and registers it with the url `paid:pkgs/<name>/<version>.rvp`. A version already published as free stays free in the registry and in the public bucket: making a package paid takes a new version.
+`"paid": true` in `meta/<name>.json` makes a package paid. `tools/build.sh` writes `paid: true` into the manifest before signing, so the signature covers the flag, drops `source` from the entry and puts the file in `out/paid/`, which the workflow leaves out of its artifacts. `tools/publish.sh` uploads it only to the private bucket (`R2_BUCKET_PAID`: `revised-pkgs-priv`, dev `revised-pkgs-priv-dev`) and registers it with the url `paid:pkgs/<name>/<version>.rvp`. A published version stays free or paid as it was first published: `tools/publish.sh` stops before any upload when a version is already in the other bucket, and the api refuses a changed flag (`422 paid_changed`). Making a package paid, or free again, takes a new version.
 
 ## Dev and prod
 
