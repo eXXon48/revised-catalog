@@ -9,13 +9,17 @@ Catalog of CMU-Revised packages.
 3. A same-repo PR (fork PRs are skipped: no secrets) runs a dry-run: `tools/build.sh` with throwaway keys. It downloads each listed release, checks the hash, signs, and verifies the result. The output is uploaded as an artifact; nothing real is signed.
 4. Every push to `main` runs the dry-run again. Publishing is manual: Actions → catalog → Run workflow on `main` with `dry_run` unticked. The `release` job (GitHub Environment `release`, owner approval) then does the same with the real release key: it signs every package core, builds `catalog.json`, signs it, and uploads `out/`. Deploy to cmu-revised.com is not part of this repo yet.
 
-One release can carry several packages (the skin in each accent colour, for example). A line then names the package after the tag: `owner/repo@tag#package sha256`. Only `<package>-<tag version>.rvp` is downloaded, its manifest name must be `<package>`, and `<package>` must be the repo name or start with `<repo name>-`. In `dev.list` such a line overrides the `catalog.list` line with the same repo and package. Tests: `sh tools/spec_test.sh` (line parser) and `tools/test-build.sh` (the whole build against fixture releases; the command is at the top of the file).
+One release can carry several packages (the skin in each accent colour, for example). A line then names the package after the tag: `owner/repo@tag#package sha256`. Only `<package>-<tag version>.rvp` is downloaded, its manifest name must be `<package>`, and `<package>` must be the repo name or start with `<repo name>-`. In `dev.list` such a line overrides the `catalog.list` line with the same repo and package. Tests: `sh tools/spec_test.sh` (line parser), `tools/test-build.sh` (the whole build against fixture releases; the command is at the top of the file) and `sh tools/test-publish.sh` (publishing, with stub `aws` and `curl`).
 
 Every entry gets `source`: the `https://github.com/<repo>` of its `catalog.list` line, so the Store links each package's code.
 
 Change notes come from git (`tools/notes.sh`): the commit subjects between neighbouring tags. A `changes` in meta overrides the current version's.
 
-Optional `meta/<name>.json` (a JSON object) overrides or adds only these entry fields: `title`, `subtitle`, `description`, `icon`, `screenshots`, `permissions`, `changes`, `devOnly` (boolean; true lists the package only in the store's Developer section and installs it only in developer mode), `beta` (boolean; true offers the package only to cars with Beta apps turned on in the Store or on the cmu-revised.com account, and marks it as beta; not together with `devOnly`). Any other key aborts the build.
+Optional `meta/<name>.json` (a JSON object) overrides or adds only these entry fields: `title`, `subtitle`, `description`, `icon`, `screenshots`, `permissions`, `changes`, `devOnly` (boolean; true lists the package only in the store's Developer section and installs it only in developer mode), `paid` (boolean; see "Paid packages"), `beta` (boolean; true offers the package only to cars with Beta apps turned on in the Store or on the cmu-revised.com account, and marks it as beta; not together with `devOnly`). Any other key aborts the build.
+
+## Paid packages
+
+`"paid": true` in `meta/<name>.json` makes a package paid. `tools/build.sh` writes `paid: true` into the manifest before signing, so the signature covers the flag, drops `source` from the entry and puts the file in `out/paid/`, which the workflow leaves out of its artifacts. `tools/publish.sh` uploads it only to the private bucket (`R2_BUCKET_PAID`: `revised-pkgs-priv`, dev `revised-pkgs-priv-dev`) and registers it with the url `paid:pkgs/<name>/<version>.rvp`. A version already published as free stays free in the registry and in the public bucket: making a package paid takes a new version.
 
 ## Dev and prod
 
@@ -31,4 +35,4 @@ Needs `minisign`, `jq`, `gh` (logged in), and `rvp-pack` / `rvp-verify` built fr
 
     RVP_BIN=/path/to/target/release tools/dry-run.sh /tmp/out
 
-Output: `catalog.json(.minisig)`, `keys.json(.minisig)`, `pkgs/*.rvp`. Any failed check aborts with a non-zero exit.
+Output: `catalog.json(.minisig)`, `keys.json(.minisig)`, `pkgs/*.rvp` (paid ones in `paid/*.rvp`). Any failed check aborts with a non-zero exit.

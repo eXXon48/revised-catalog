@@ -74,4 +74,34 @@ unset DEV_LIST
 line "$skin@v2.0.0#cmu-re-other" >"$t/repo/catalog.list"
 if ! build && grep -q "does not start with repo name" "$t/log"; then ok "foreign asset refused"; else bad "foreign asset refused"; fi
 
+# paid: the flag goes into the signed core (build.sh runs rvp-verify on the result)
+mkdir -p "$t/repo/meta"
+{ line "$skin@v2.0.0#cmu-re-skin-revised"; line "$skin@v2.0.0#cmu-re-skin-revised-blue"; } >"$t/repo/catalog.list"
+echo '{"paid": true, "title": "Blue"}' >"$t/repo/meta/cmu-re-skin-revised-blue.json"
+echo '{"paid": false}' >"$t/repo/meta/cmu-re-skin-revised.json"
+paid_ok() {
+    h=$("$RVP_BIN/rvp-pack" --extract-core "$t/out/paid/cmu-re-skin-revised-blue-2.0.0.rvp" "$t/paid.core") &&
+    tar -xzOf "$t/paid.core" manifest.json | jq -e '.paid == true' >/dev/null &&
+    [ ! -e "$t/out/pkgs/cmu-re-skin-revised-blue-2.0.0.rvp" ] &&
+    jq -e --arg h "$h" '(.packages[] | select(.name == "cmu-re-skin-revised-blue")
+            | .paid == true and .core_blake2b == $h and (has("source") | not)
+              and .url == "paid/cmu-re-skin-revised-blue-2.0.0.rvp")
+        and (.packages[] | select(.name == "cmu-re-skin-revised")
+            | (has("paid") | not) and has("source") and .url == "pkgs/cmu-re-skin-revised-2.0.0.rvp")' \
+        "$t/out/catalog.json" >/dev/null
+}
+if build && paid_ok; then ok "paid meta"; else bad "paid meta"; fi
+
+echo '{"paid": "yes"}' >"$t/repo/meta/cmu-re-skin-revised-blue.json"
+if ! build && grep -q "booleans" "$t/log"; then ok "non-boolean paid refused"; else bad "non-boolean paid refused"; fi
+
+# a release already marked paid must not be published as a free one
+rm "$t/repo/meta/cmu-re-skin-revised-blue.json"
+f=$REL/cmu-re-skin-revised/v2.0.0/cmu-re-skin-revised-blue-2.0.0.rvp
+"$RVP_BIN/rvp-pack" --extract-core "$f" "$t/free.core" >/dev/null
+"$RVP_BIN/rvp-pack" --mark-paid "$t/free.core" "$t/marked.core" >/dev/null
+"$RVP_BIN/rvp-pack" --from-core "$t/marked.core" "$f" >/dev/null
+line "$skin@v2.0.0#cmu-re-skin-revised-blue" >"$t/repo/catalog.list"
+if ! build && grep -q "paid manifest" "$t/log"; then ok "paid manifest without paid meta refused"; else bad "paid manifest without paid meta refused"; fi
+
 exit $fail

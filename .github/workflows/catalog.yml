@@ -71,6 +71,11 @@ jobs:
         with:
           name: rvp-tools
           path: bin
+      - name: Test build and publish
+        run: |
+          chmod +x bin/rvp-pack bin/rvp-verify
+          RVP_BIN=$PWD/bin sh tools/test-build.sh
+          sh tools/test-publish.sh
       - name: Dry-run build (throwaway keys)
         env:
           GH_TOKEN: ${{ secrets.STORE_READ_TOKEN || github.token }}
@@ -82,7 +87,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-dry-run
-          path: out/
+          # paid packages never go into an artifact
+          path: |
+            out/
+            !out/paid/
 
   release:
     needs: tools
@@ -125,7 +133,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: catalog
-          path: out/
+          # paid packages never go into an artifact
+          path: |
+            out/
+            !out/paid/
       # dl bucket (R2) + api registry; secrets set by the owner in Environment `release`. aws cli is preinstalled.
       - name: Publish (R2 upload + POST ci/releases)
         env:
@@ -133,6 +144,7 @@ jobs:
           DL_BASE: https://dl.cmu-revised.com
           CI_TOKEN: ${{ secrets.REVISED_API_CI_TOKEN }}
           R2_BUCKET: revised-pkgs
+          R2_BUCKET_PAID: revised-pkgs-priv
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -184,13 +196,17 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-dev
-          path: out/
+          # paid packages never go into an artifact
+          path: |
+            out/
+            !out/paid/
       - name: Publish to dev (R2 upload + POST ci/releases)
         env:
           API: https://dev-api.cmu-revised.com/v1
           DL_BASE: https://dl-dev.cmu-revised.com
           CI_TOKEN: ${{ secrets.REVISED_API_CI_TOKEN }}
           R2_BUCKET: revised-pkgs-dev
+          R2_BUCKET_PAID: revised-pkgs-priv-dev
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
