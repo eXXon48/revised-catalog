@@ -1,0 +1,6 @@
+{
+  "title": "Several phones at once",
+  "subtitle": "Up to four phones over Bluetooth, with music, calls and album covers.",
+  "description": "Keeps up to four paired phones connected at once. Music plays from the phone that started it last, and a notification of another phone is mixed in. Calls of every phone are shown and answered on the unit, one at a time. The player shows the album cover when the phone sends it; an Android phone may need Bluetooth AVRCP version 1.6 in its developer options and a new pairing. Add New Device also finds devices without a screen, such as OBD-II adapters. Only for units without wireless CarPlay. Takes effect after a restart.",
+  "beta": true
+}
