@@ -55,6 +55,7 @@ while read -r spec sha rest || [ -n "$spec" ]; do
     [ ${#sha} -eq 64 ] || { echo "bad sha256 length for $spec" >&2; exit 1; }
     gh_repo=$(spec_repo "$spec"); tag=$(spec_tag "$spec"); pkg=$(spec_pkg "$spec")
     tv=${tag#dev/}; tv=${tv#v}
+    case $tag in dev/*) tv=${tv%_dev} ;; esac  # dev/v1.2.3_dev is version 1.2.3
     echo "== $spec"
 
     # 1. download: exactly one .rvp, or with #package the one named <package>-<tag version>.rvp

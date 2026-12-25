@@ -19,7 +19,7 @@ Optional `meta/<name>.json` (a JSON object) overrides or adds only these entry f
 
 ## Dev and prod
 
-`main` is prod (above). `develop` is dev: every push runs `publish-dev` (Environment `dev-release`, no approval), which builds with `dev.list` overriding `catalog.list` per repo, signs with the dev release key endorsed by `trust-dev/`, uploads to the `revised-pkgs-dev` bucket (`https://dl-dev.cmu-revised.com`) and registers with `https://dev-api.cmu-revised.com/v1`. `dev.list` must carry the dev store build (`eXXon48/cmu-re-store@dev/v…`): it embeds the dev root and dev hosts. Changes reach `main` by merging `develop`; `dev.list` and `trust-dev/` are ignored there.
+`main` is prod (above). `develop` is dev: every push runs `publish-dev` (Environment `dev-release`, no approval), which builds with `dev.list` overriding `catalog.list` per repo, signs with the dev release key endorsed by `trust-dev/`, uploads to the `revised-pkgs-dev` bucket (`https://dl-dev.cmu-revised.com`) and registers with `https://dev-api.cmu-revised.com/v1`. The dev hosts are behind Cloudflare Access: the job sends the service token in the Environment secrets `CF_ACCESS_ID` / `CF_ACCESS_SECRET`. `dev.list` must carry the dev store build (`eXXon48/cmu-re-store@dev/v…_dev`): it embeds the dev root and dev hosts. Changes reach `main` by merging `develop`; `dev.list` and `trust-dev/` are ignored there.
 
 ## Keys
 
