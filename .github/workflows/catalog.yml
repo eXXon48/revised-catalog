@@ -26,7 +26,7 @@ permissions:
 env:
   # cmu-re-store rev that provides rvp-pack / rvp-verify
   # (paid packages need a rev with `rvp-pack --mark-paid`)
-  RVP_STORE_REV: 30b4abc778113fb855d3911f4e58891b08910482
+  RVP_STORE_REV: 086f1d19684fb7fbc2137a49977832610ff0ebef
 
 jobs:
   # Runs no code from this repo: only the pinned store rev, so a PR cannot read STORE_READ_TOKEN.
@@ -210,6 +210,9 @@ jobs:
       - name: Publish to dev (R2 upload + POST ci/releases)
         env:
           API: https://dev-api.cmu-revised.com/v1
+          # dev-api is behind Cloudflare Access
+          CF_ACCESS_ID: ${{ secrets.CF_ACCESS_ID }}
+          CF_ACCESS_SECRET: ${{ secrets.CF_ACCESS_SECRET }}
           DL_BASE: https://dl-dev.cmu-revised.com
           CI_TOKEN: ${{ secrets.REVISED_API_CI_TOKEN }}
           R2_BUCKET: revised-pkgs-dev

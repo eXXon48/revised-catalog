@@ -6,6 +6,7 @@
 #   API        api base, e.g. https://api.cmu-revised.com/v1      CI_TOKEN  api CI bearer token
 #   DL_BASE    public base of the bucket, e.g. https://dl.cmu-revised.com (the api refuses urls outside it)
 #   R2_BUCKET_PAID  private bucket for paid packages (required only when the catalog has one)
+#   CF_ACCESS_ID, CF_ACCESS_SECRET  Cloudflare Access service token, when the api is behind Access (dev)
 #   R2_BUCKET, R2_ENDPOINT, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY   for `aws s3 cp`
 #   NO_UPLOAD=1  skip the upload (register only: local api test)
 #   Needs jq, curl, aws (unless NO_UPLOAD).
@@ -18,6 +19,11 @@ set -eu
 out=$1
 : "${API:?}" "${CI_TOKEN:?}" "${DL_BASE:?}"
 dl=${DL_BASE%/}
+# extra curl arguments for the api
+set --
+if [ -n "${CF_ACCESS_ID-}" ]; then
+    set -- -H "cf-access-client-id: $CF_ACCESS_ID" -H "cf-access-client-secret: ${CF_ACCESS_SECRET:?}"
+fi
 
 up() { # up <file> <key> <bucket>
     [ "${NO_UPLOAD-}" = 1 ] && return 0
@@ -68,7 +74,7 @@ jq -c '.packages[]' "$out/catalog.json" | while read -r e; do
     body=$(printf '%s' "$e" | jq -c --arg u "$url" '{name, version, url: $u, size, core_blake2b, depends, conflicts, provides: (.provides // ""), owns: (.owns // []),
         targetCMU, devOnly: (.devOnly // false), beta: (.beta // false), title, subtitle, category, author,
         description: (.description // ""), permissions: (.permissions // []), changes: (.changes // []), history: (.history // [])} + (if .source then {source} else {} end) + (if .paid then {paid} else {} end)')
-    code=$(curl -sS -o "$resp" -w '%{http_code}' -X POST -H "authorization: Bearer $CI_TOKEN" \
+    code=$(curl -sS -o "$resp" -w '%{http_code}' -X POST "$@" -H "authorization: Bearer $CI_TOKEN" \
         -H 'content-type: application/json' --data "$body" "$API/ci/releases")
     case $code in
         201) echo "registered $name $ver" ;;

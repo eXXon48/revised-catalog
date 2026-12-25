@@ -1,7 +1,7 @@
 # Dev overrides for catalog.list (used only on develop: dry-run + publish-dev).
 # Same format: repo@tag sha256. A line here replaces the catalog.list line of the same repo, or adds one.
-# The dev store build goes here, e.g.  eXXon48/cmu-re-store@dev/v0.7.0.1 <sha256 of its .rvp>
-eXXon48/cmu-re-store@dev/v1.21.5.0 dd8d83179ac3c14f5af469d6d38cbca4f211adeae9a79d454fb5bd3662252404
+# The dev store build goes here, e.g.  eXXon48/cmu-re-store@dev/v0.7.0.1_dev <sha256 of its .rvp>
+eXXon48/cmu-re-store@dev/v1.21.5.2_dev e11638d230c1fc156fdd4c0c7a1a0b27bb95c17fb39547bd2bb04194e70711a3
 eXXon48/cmu-re-dev-bridge@dev/v1.0.1 f140e4b6195dbdeec8265a1640c92ffb9117f14a5f811867aec682a72ad320ca
 eXXon48/cmu-re-gui-speedup@dev/v0.2.0 05d678107c3a8a632735d0191afc74c7b6a9ecc65a2075ec37b94021a4675a5f
 eXXon48/cmu-re-dev-ssh@dev/v1.3.0 911c1f89f524c7d79a04240ab27fa9d6a8a0706cad306d4c1566aba41b9f69b7
@@ -38,9 +38,9 @@ eXXon48/cmu-re-home-ribbon@dev/v0.1.13 b78f9dcdc2bc2980d7e85dab64be32361b91a9cc3
 eXXon48/cmu-re-home-grid@dev/v0.2.4 d487d364468035f84d559dc484d7ef089ca940629fee864b72ba93eba6d6f4a4
 eXXon48/cmu-re-home-dashboard@dev/v0.2.3 2c31ae82b973008d0580f06e7556e98421f9748c728b5098d30951e7200170d9
 eXXon48/cmu-re-home-minimal@dev/v0.1.7 a544eae4d34cdac57bb0aef3c245a5dd79362ddf788e36bd87634c32e890af60
-eXXon48/cmu-re-home-revolver@dev/v0.1.9 7952b6234f2b6a4c9e5a80291ce05eb6fc122fce3f3ee959336ed2420859e302
+eXXon48/cmu-re-home-revolver@dev/v0.1.10 5049e3d0266bd9ac4bdfc35c97e4730895cb22f7d64830b75c09d389d9432e46
 eXXon48/cmu-re-widget-clock@dev/v0.1.0 94020d7ea15b6754e29a284e675d5034e5689ade2460c0ff611901fd3292e27a
-eXXon48/cmu-re-data-bridge@dev/v0.5.2 a4cadea6f70f62cf286b10c4cd49bc74762bcf1d79713cf3c233428e82cc5c9e
+eXXon48/cmu-re-data-bridge@dev/v0.5.3 1c3b1ae4a313c9f0ca1bc43fc08ab33d4d66dd860cf8813545d42a55b9b454e8
 eXXon48/cmu-re-vehicled@dev/v0.1.1 2be96c79cf288d017a085464626347e462970d4b7e25659b78820748c6265149
 eXXon48/cmu-re-guidanced@dev/v0.1.1 403e8f2d773039a695e79c2d971bbc973b77e7b7d4524a749d6f405db6d46558
 eXXon48/cmu-re-widget-nowplaying@dev/v0.1.0 6bd638420be96fff8c14c38573683f6c0450ccfa595b5ae8735dba39da105d14
