@@ -1,5 +1,6 @@
 {
   "title": "Gunpowder Gray",
   "subtitle": "Flat, dark, with gray accents.",
-  "description": "A complete restyle of the system screens: backgrounds, buttons, lists, icons, dialogs and a full-width compass."
+  "description": "A complete restyle of the system screens: backgrounds, buttons, lists, icons, dialogs and a full-width compass.",
+  "paid": true
 }

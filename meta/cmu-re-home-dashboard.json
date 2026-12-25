@@ -1,5 +1,6 @@
 {
   "title": "Dashboard",
   "subtitle": "Home screen as four live tiles.",
-  "description": "Replaces the Home drum with a dashboard: navigation, clock and date, now playing and phone tiles fed by Home widgets. Hold the knob for a menu with all main-menu entries. Needs the Revised skin."
+  "description": "Replaces the Home drum with a dashboard: navigation, clock and date, now playing and phone tiles fed by Home widgets. Hold the knob for a menu with all main-menu entries. Needs the Revised skin.",
+  "paid": true
 }
