@@ -1,3 +1,6 @@
 {
+  "title": "Revolver",
+  "subtitle": "Home screen as a revolving drum.",
+  "description": "Replaces the Home drum with a revolving one: the five main-menu entries, with optional Home widgets above. Turn the knob or drag to move, press or tap to open. Needs the Revised skin.",
   "paid": true
 }
