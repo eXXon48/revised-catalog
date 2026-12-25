@@ -2,7 +2,7 @@
 # Change notes of one release, from git.
 #   tools/notes.sh <owner/repo> <tag>
 # Prints {"changes": [...], "history": [{"version", "changes"}, ...]}: for every tag of the same channel
-# (dev/v* or v*) up to <tag>, the commit subjects since the previous tag. "changes" is <tag>'s own,
+# (dev/v*[_dev] or v*) up to <tag>, the commit subjects since the previous tag. "changes" is <tag>'s own,
 # "history" the older versions'. Chores, CI, docs, tests and merges are left out.
 # Needs gh (GH_TOKEN) and jq. A GitHub error gives empty notes: notes never fail a build.
 set -u
@@ -24,10 +24,10 @@ prev=
 for v in $(gh api "repos/$repo/tags" --paginate --jq '.[].name' 2>/dev/null | grep "^$pre[0-9]" | sed "s#^$pre##" | sort -V); do
     if [ -z "$prev" ]; then notes='First release.'; else notes=$(subjects "$pre$prev" "$pre$v"); fi
     [ -n "$notes" ] || notes='Maintenance release.'
-    printf '%s\n' "$notes" | jq -Rsc --arg v "$v" '{version: $v, changes: (split("\n") | map(select(length > 0)))}' >>"$out"
+    printf '%s\n' "$notes" | jq -Rsc --arg v "${v%_dev}" '{version: $v, changes: (split("\n") | map(select(length > 0)))}' >>"$out"
     prev=$v
     [ "$v" = "$cur" ] && break
 done
 # the tag itself missing from the list (GitHub error) = no notes at all
-jq -sc --arg v "$cur" 'if (last.version? // "") == $v then {changes: last.changes, history: .[:-1]}
+jq -sc --arg v "${cur%_dev}" 'if (last.version? // "") == $v then {changes: last.changes, history: .[:-1]}
     else {changes: [], history: []} end' "$out"
