@@ -1,6 +1,6 @@
 {
-  "title": "Several phones at once",
-  "subtitle": "Up to four phones over Bluetooth, with music, calls and album covers.",
-  "description": "Keeps up to four paired phones connected at once. Music plays from the phone that started it last, and a notification of another phone is mixed in. Calls of every phone are shown and answered on the unit, one at a time. The player shows the album cover when the phone sends it; an Android phone may need Bluetooth AVRCP version 1.6 in its developer options and a new pairing. Add New Device also finds devices without a screen, such as OBD-II adapters. Only for units without wireless CarPlay. Takes effect after a restart.",
+  "title": "Bluetooth ReVised",
+  "subtitle": "Four phones at once, album covers, adapters and device search.",
+  "description": "Bluetooth the way it should have been.\n\nSeveral phones: up to four stay connected at once, with music and calls from all of them. The phone that starts the music last takes over, and a notification from another phone is mixed into the song instead of stopping it.\n\nAlbum covers: the player shows the cover the phone sends. An Android phone may need Bluetooth AVRCP version 1.6 in its developer options and a new pairing.\n\nHost mode: the unit searches for devices itself and pairs them, with a PIN if they ask for one.\n\nAdapters: OBD-II adapters and other devices without a screen can be added, and have their own icons in the device list.\n\nOnly for units without wireless CarPlay. Takes effect after a restart.",
   "beta": true
 }
