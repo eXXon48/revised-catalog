@@ -188,6 +188,9 @@ jobs:
       - name: Publish to dev (R2 upload + POST ci/releases)
         env:
           API: https://dev-api.cmu-revised.com/v1
+          # dev-api is behind Cloudflare Access
+          CF_ACCESS_ID: ${{ secrets.CF_ACCESS_ID }}
+          CF_ACCESS_SECRET: ${{ secrets.CF_ACCESS_SECRET }}
           DL_BASE: https://dl-dev.cmu-revised.com
           CI_TOKEN: ${{ secrets.REVISED_API_CI_TOKEN }}
           R2_BUCKET: revised-pkgs-dev
