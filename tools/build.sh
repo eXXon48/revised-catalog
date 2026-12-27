@@ -125,7 +125,7 @@ while read -r spec sha rest || [ -n "$spec" ]; do
         name, version, title: .name, subtitle: (.description // ""), author: (.author // ""),
         category: (.category // ""), targetCMU, depends: (.depends // ""), conflicts: (.conflicts // ""), provides: (.provides // ""),
         url: $url, size: $size, core_blake2b: $h, source: $src,
-        owns: ([.files[]? | select(.type=="modify" and .apply=="whole-file") | .live])}
+        owns: ([.files[]? | select(.type=="modify" and (.apply=="whole-file" or .apply=="binary") and (.over | not)) | .live])}
         | if .owns == [] then del(.owns) else . end' "$tmp/manifest.json" >"$tmp/base.json"
     # change notes from git: changes = this version's, history = the older versions' (tools/notes.sh)
     sh "$repo/tools/notes.sh" "$gh_repo" "$tag" >"$tmp/notes.json" || echo '{"changes":[],"history":[]}' >"$tmp/notes.json"
