@@ -1,5 +1,0 @@
-{
-  "title": "Live traffic",
-  "subtitle": "Free traffic messages from the radio, for Navigation. Germany only.",
-  "description": "Receives the traffic messages that German FM stations broadcast (RDS-TMC) with the car's own tuner, whatever is playing, and gives them to Navigation: jams, closures, roadworks and hazards. No internet connection and no account needed. If an FM station that sends such messages itself is playing with a weak signal, new messages can take some minutes. Location data: Location Code List \u00a9 Bundesanstalt f\u00fcr Stra\u00dfenwesen, CC BY 4.0, adapted."
-}

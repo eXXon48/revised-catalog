@@ -1,5 +1,5 @@
 {
   "title": "Navigation",
   "subtitle": "Offline maps, address search and turn-by-turn routing.",
-  "description": "Replaces the stock navigation screen and works without a data connection. Maps come from OpenStreetMap and are read from the navigation SD card. In Germany it shows live traffic from the radio and routes around it."
+  "description": "Replaces the stock navigation screen and works without a data connection. Maps come from OpenStreetMap and are read from the navigation SD card. In Germany and Austria it shows live traffic from the radio and routes around it."
 }

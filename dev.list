@@ -32,7 +32,7 @@ eXXon48/cmu-re-skin-revised@dev/v2.1.7_dev#cmu-re-skin-revised-orange dece480d7f
 eXXon48/cmu-re-skin-revised@dev/v2.1.7_dev#cmu-re-skin-revised-violet a77a44945d7589cc4a730197774701e560c7dd244de134021e5663fe178bc824
 eXXon48/cmu-re-skin-revised@dev/v2.1.7_dev#cmu-re-skin-revised-teal fd0461ce804f7a5fdf5581c5ce2b1b80e2f2c262746b23c10f51c4661d40e9c8
 eXXon48/cmu-re-skin-revised@dev/v2.1.7_dev#cmu-re-skin-revised-gray fab02bfcc7919065f8e4add4fc3b948a83980cb1fbe8f0d89383a31bdd871f2f
-eXXon48/cmu-re-navi@dev/v1.5.5_dev 4325937e75c51b14bbb30023aaa7ae994e0285da6fbd5804f20e376e325d663e
+eXXon48/cmu-re-navi@dev/v1.6.0_dev 39596830fe14f1d0c63f8df07517229505fe8f38d95742ba55a9eb7a8c1d1a30
 eXXon48/cmu-re-bt-pan@dev/v0.1.1 c92b79abc126ca346d989d37837e8ef5b303d8a2d6d55d5ab5fc2913a9e95d10
 eXXon48/cmu-re-aa-hud@dev/v0.2.1_dev 587ae73e7c3b14724ce97bcd7192bcd178f6295482017e58a1fe185719bc4279
 eXXon48/cmu-re-home-ribbon@dev/v0.1.14_dev a4d75ec625b183c3ff67b2625a037666c1b86d808c736549e856460bcf5d6442
@@ -43,7 +43,6 @@ eXXon48/cmu-re-home-revolver@dev/v0.1.16_dev e5a1de825fc1656b215cd0849c1d1b6cd6d
 eXXon48/cmu-re-widget-clock@dev/v0.1.1_dev 73acbb94087f1bd804ceb86eb55e650b834a23177b789d8ff8162228d53add7d
 eXXon48/cmu-re-data-bridge@dev/v0.5.3 1c3b1ae4a313c9f0ca1bc43fc08ab33d4d66dd860cf8813545d42a55b9b454e8
 eXXon48/cmu-re-vehicled@dev/v0.2.0_dev d4133fd96706910e3fce7eecaa4234f9bef4869daea1ae4bd94badd4fd72776f
-eXXon48/cmu-re-trafficd@dev/v0.1.2_dev 9cd761046ddd7961f42551e185e92658a34b963a8d4be8be7e82fe413fda99bf
 eXXon48/cmu-re-guidanced@dev/v0.1.1 403e8f2d773039a695e79c2d971bbc973b77e7b7d4524a749d6f405db6d46558
 eXXon48/cmu-re-widget-nowplaying@dev/v0.1.0 6bd638420be96fff8c14c38573683f6c0450ccfa595b5ae8735dba39da105d14
 eXXon48/cmu-re-widget-calls@dev/v0.1.0 26c2776bb8f05522d58c7f49d0896c6c074f2d20a27b72790a246ba433962795
