@@ -1,7 +1,7 @@
 # Dev overrides for catalog.list (used only on develop: dry-run + publish-dev).
 # Same format: repo@tag sha256. A line here replaces the catalog.list line of the same repo, or adds one.
 # The dev store build goes here, e.g.  eXXon48/cmu-re-store@dev/v0.7.0.1_dev <sha256 of its .rvp>
-eXXon48/cmu-re-store@dev/v1.22.0.1_dev d50b78ef9ba323c31bce3a4dff1aa1b0230253291e2e1fdc253f1308cd9f463e
+eXXon48/cmu-re-store@dev/v1.22.0.2_dev 0a1d693eb69c73a743386d82b3d888f818330b7276c8b11e01783eed57f4fd3f
 eXXon48/cmu-re-boot-order@dev/v1.6.4_dev 30544c6d1fe93fd75c65e200de0e204c60caac41910c43548b84ec0ebbed999f
 eXXon48/cmu-re-dev-bridge@dev/v1.0.1 f140e4b6195dbdeec8265a1640c92ffb9117f14a5f811867aec682a72ad320ca
 eXXon48/cmu-re-gui-speedup@dev/v1.2.1_dev de6d9b1d4d32ecd9243006258b0afc94c0b2c11f8dd44015389a120606cd94a1
@@ -32,10 +32,10 @@ eXXon48/cmu-re-skin-revised@dev/v2.1.9_dev#cmu-re-skin-revised-orange a54181c164
 eXXon48/cmu-re-skin-revised@dev/v2.1.9_dev#cmu-re-skin-revised-violet 8a9dec9db1c0fc7c9a0a7325554c48793ac1b0a921e34894731468810ad385c0
 eXXon48/cmu-re-skin-revised@dev/v2.1.9_dev#cmu-re-skin-revised-teal be55ce76b32ecf67f9fff4a3b6cc44d0d8dcd6e46d5086dac4328b1762273a40
 eXXon48/cmu-re-skin-revised@dev/v2.1.9_dev#cmu-re-skin-revised-gray 69c011bc37f522fd04e20d6da175aa4a679ae2c1b738f66de3a58ab994467662
-eXXon48/cmu-re-navi@dev/v2.3.13_dev ffc910b615f6d29a057f26c69130d242c11007d19495d560eb9e25bc6904b167
+eXXon48/cmu-re-navi@dev/v2.5.1_dev d60993fb466399357a757143b49a109fb4a54f782674b86cc7b261ccc1ebddf1
 eXXon48/cmu-re-bt-pan@dev/v0.1.1 c92b79abc126ca346d989d37837e8ef5b303d8a2d6d55d5ab5fc2913a9e95d10
 eXXon48/cmu-re-aa-hud@dev/v0.2.2_dev ceb99a8a0a904fe5df51a756349c5e3d5ad4258315a84d48fbd920ea1b59c7f5
-eXXon48/cmu-re-carplay-hud@dev/v0.1.2_dev d7350ae3bed24221499959117ed30359258fdb9f8e7f5205449d9764022c179c
+eXXon48/cmu-re-carplay-hud@dev/v0.1.3_dev c5c25f5b62dbf61dd0625b930bddbf624554f501fee600499757f4ab74aca2d2
 eXXon48/cmu-re-home-ribbon@dev/v0.1.15_dev 241362c7109c3ffb0cb7426d31b0fadd9ffa4e01c178696dce8e1536901131b8
 eXXon48/cmu-re-home-grid@dev/v0.2.6_dev 43e2c55b12d6649c3383672904acd64274c9a4753f25a87de5838e71d95a5de0
 eXXon48/cmu-re-home-dashboard@dev/v0.2.5_dev ffc4107eb1efe06c9d8e1e5107cd2a5fafb1c985d1bb3b2cd3c822854d082519
@@ -43,12 +43,12 @@ eXXon48/cmu-re-home-minimal@dev/v0.1.10_dev 4dea50ebdec20b0f82d82a39abf82c2292e1
 eXXon48/cmu-re-home-revolver@dev/v0.1.17_dev b95e1a35c0b83405f09a73d5baa1d9498fa428daa4c9d45df7a06b9492de531c
 eXXon48/cmu-re-widget-clock@dev/v0.1.1_dev 73acbb94087f1bd804ceb86eb55e650b834a23177b789d8ff8162228d53add7d
 eXXon48/cmu-re-data-bridge@dev/v0.5.3 1c3b1ae4a313c9f0ca1bc43fc08ab33d4d66dd860cf8813545d42a55b9b454e8
-eXXon48/cmu-re-vehicled@dev/v0.2.0_dev d4133fd96706910e3fce7eecaa4234f9bef4869daea1ae4bd94badd4fd72776f
+eXXon48/cmu-re-vehicled@dev/v0.3.0_dev 8c0ac30aea1cb0d14ef8a6106642c1026db1ab446e6015091bf415e4d240aff8
 eXXon48/cmu-re-guidanced@dev/v0.1.1 403e8f2d773039a695e79c2d971bbc973b77e7b7d4524a749d6f405db6d46558
 eXXon48/cmu-re-widget-nowplaying@dev/v0.1.1_dev d39bfe375e3b839e3f36fb138c1f6bfc0ca062e2201d12524e7d58853f37219e
 eXXon48/cmu-re-widget-calls@dev/v0.1.1_dev 8a48f0c1ebfda49c98521e00f903fac64ce3cecc6ef1c274b07b84ac49cdb242
 eXXon48/cmu-re-widget-navigation@dev/v0.1.1_dev b095cb8c11f546fb87b60ff0f0141d753c606e6f5585deb9e7dd383baed56d09
 eXXon48/cmu-re-widget-revs@dev/v0.1.7_dev 32153559df2812a07d9ed496c6f7c051bd20340be739d4e670244bc45696777c
-eXXon48/cmu-re-widget-pedals@dev/v0.1.1_dev 46d5bccb624b7929e6b372875b4d662aeb7491b9cff02708274a836cafb9dd56
+eXXon48/cmu-re-widget-pedals@dev/v0.1.2_dev ab5978330aefbbc665f9702930d057b4962d9afc38a6bad72aaaaa8c9ec5606b
 eXXon48/cmu-re-widget-gmeter@dev/v0.1.1_dev b9156ad955322b6d2e119bc43c5685d2c8d7ad94ff2fa9c9ee9718996b9c7afd
 eXXon48/cmu-re-multidevice-bt@dev/v2.0.1_dev d11b99806bea7b28163397b1d338d7a9c78f58e21800147e4806a0cbcbea80d8
